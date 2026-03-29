@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fred Fang - iOS Developer. Creator of Sawari for Shamisen tuning.">
+    <title>Fred Fang | Developer</title>
+    <style>
+        :root {
+            --bg-color: #fafafa;
+            --text-main: #111111;
+            --text-muted: #666666;
+            --border-color: #dddddd;
+            --accent: #2563eb;
+            --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-mono);
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 680px;
+            margin: 0 auto;
+            font-size: 14px;
+        }
+
+        /* Typography & Layout */
+        h1,
+        h2,
+        h3 {
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            margin: 3rem 0 1rem;
+            color: var(--text-muted);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--accent);
+            transition: all 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--text-main);
+            border-bottom-color: var(--text-main);
+            background-color: transparent !important;
+        }
+
+        /* Terminal Prompt Styling */
+        .prompt::before {
+            content: "➜  ~";
+            color: var(--accent);
+            margin-right: 0.8rem;
+        }
+
+        .cmd::before {
+            content: "$ ";
+            color: var(--text-muted);
+        }
+
+        /* Header Section */
+        header {
+            margin-bottom: 4rem;
+        }
+
+        header .bio {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        header ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        header ul li::before {
+            content: "./";
+            color: var(--text-muted);
+        }
+
+        /* Project Card */
+        .project-card {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            border-radius: 8px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-color: #cccccc;
+        }
+
+        .icon-container {
+            flex-shrink: 0;
+            width: 80px;
+            height: 80px;
+            border-radius: 18px;
+            /* App icon curvature */
+            overflow: hidden;
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+            background-color: #f0f0f0;
+        }
+
+        .icon-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .project-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .project-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .project-info p {
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 5rem;
+            padding-top: 2rem;
+            border-top: 1px dashed var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            body {
+                padding: 1.5rem;
+            }
+
+            .project-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            header ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1 class="prompt">fred_fang</h1>
+        <p class="bio">iOS Developer / Problem Solver</p>
+        <p>I build elegant applications with a focus on immersive user experience and clean architecture.</p>
+
+        <nav>
+            <ul>
+                <li><a href="mailto: sawari.tuner@gmail.com">email</a></li>
+                <li><a href="https://github.com/fred-ffang" target="_blank" rel="noopener noreferrer">github</a></li>
+                <li><a href="https://www.linkedin.com/in/zijun-fang-927378200/" target="_blank"
+                        rel="noopener noreferrer">linkedin</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2 class="cmd">ls ./projects</h2>
+
+            <article class="project-card">
+                <div class="icon-container">
+                    <img src="Sawari icon Dark navy-iOS-Default-1024x1024@1x.png" alt="Sawari App Icon">
+                </div>
+                <div class="project-info">
+                    <h3>Sawari</h3>
+                    <p>A high-performance, real-time pitch detection tuner app designed for the Shamisen. Proud winner
+                        of the Swift Student Challenge.</p>
+                    <div class="project-links">
+                        <a href="marketing.html">./marketing_page</a>
+                        <a href="#">./app_store_link</a>
+                    </div>
+                </div>
+            </article>
+
+            <p style="color: var(--text-muted); font-style: italic; font-size: 0.9rem;">> More projects currently
+                compiling...</p>
+        </section>
+
+        <section>
+            <h2 class="cmd">cat ./about.txt</h2>
+            <p>
+                Hello! I'm Fred. I develop high-quality, specialized iOS applications in Swift.
+                My recent projects have centered heavily around precise audio processing, algorithmic optimization, and
+                fluid user interfaces.
+            </p>
+            <p>
+                When not coding, I'm likely exploring new tools to expand my technical bounds or refining my approach to
+                software architecture.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy;
+            <script>document.write(new Date().getFullYear())</script> Fred Fang. EOF.
+        </p>
+    </footer>
+
+</body>
+
+</html>

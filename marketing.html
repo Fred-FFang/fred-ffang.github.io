@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sawari - The Ultimate Shamisen Tuning App">
+    <title data-i18n="page_title">Sawari - Shamisen Tuner</title>
+    <style>
+        :root {
+            --app-background: #ffffff;
+            --glass-overlay: rgba(255, 255, 255, 0.3);
+            --glass-border: rgba(0, 0, 0, 0.1);
+            --text-primary: #000000;
+            --text-secondary: rgba(0, 0, 0, 0.6);
+            --accent-color: #007aff;
+            --warning-bg: rgba(255, 59, 48, 0.1);
+            --warning-border: rgba(255, 59, 48, 0.3);
+            --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --corner-radius: 45px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --app-background: #000000;
+                --glass-overlay: rgba(0, 0, 0, 0.3);
+                --glass-border: rgba(255, 255, 255, 0.1);
+                --text-primary: #ffffff;
+                --text-secondary: rgba(255, 255, 255, 0.6);
+                --accent-color: #0a84ff;
+                --warning-bg: rgba(255, 69, 58, 0.1);
+                --warning-border: rgba(255, 69, 58, 0.3);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--app-background);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .language-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .language-selector select {
+            background: var(--glass-overlay);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            padding: 8px 28px 8px 12px;
+            font-size: 15px;
+            font-family: var(--font-family);
+            cursor: pointer;
+            appearance: none;
+            background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8"%3E%3Cpath fill="%23007aff" d="M6 8L0 0h12z"/%3E%3C/svg%3E');
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .language-selector select {
+                background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8"%3E%3Cpath fill="%230a84ff" d="M6 8L0 0h12z"/%3E%3C/svg%3E');
+            }
+        }
+
+        .language-selector select:focus {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            margin: 20px auto;
+            background: var(--glass-overlay);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border-radius: var(--corner-radius);
+            padding: 40px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 48px;
+            margin-top: 24px;
+        }
+
+        .app-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 27px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 24px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .app-icon {
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        h1 {
+            color: var(--text-primary);
+            font-size: 40px;
+            letter-spacing: 0.37px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            font-weight: 400;
+        }
+
+        .download-button {
+            display: inline-block;
+            background: var(--accent-color);
+            color: #fff;
+            padding: 16px 32px;
+            border-radius: 28px;
+            font-weight: 600;
+            font-size: 17px;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .download-button:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        h2 {
+            color: var(--text-primary);
+            font-size: 22px;
+            letter-spacing: 0.35px;
+            margin-top: 32px;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-primary);
+            font-size: 17px;
+            letter-spacing: -0.41px;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .highlight {
+            background: var(--glass-overlay);
+            padding: 24px;
+            border-radius: 24px;
+            margin: 20px 0;
+            border: 1px solid var(--glass-border);
+        }
+
+        .winner-badge {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(135deg, #FFA500);
+            color: #000;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .winner-badge {
+                box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+            }
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 16px;
+            }
+
+            .language-selector {
+                top: 16px;
+                right: 16px;
+            }
+
+            .container {
+                padding: 24px;
+                margin: 0;
+                border-radius: 34px;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .app-icon {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="language-selector">
+        <select id="languageSelect" aria-label="Select Language">
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="zh-Hans">简体中文</option>
+        </select>
+    </div>
+
+    <main class="container">
+
+        <div class="hero">
+            <img src="Sawari icon Dark navy-iOS-Default-1024x1024@1x.png" alt="Sawari Logo" class="app-icon"
+                id="appIcon">
+            <h1 data-i18n="title">Sawari</h1>
+            <p class="subtitle" data-i18n="subtitle">The Ultimate Shamisen Tuning App</p>
+            <a href="https://apps.apple.com/au/app/sawari-shamisen-tuner/id6759313701" class="download-button"
+                data-i18n="download">Download on the App Store</a>
+        </div>
+
+        <div class="highlight" style="border: 2px solid #FFD700; background: rgba(255, 215, 0, 0.05);">
+            <div class="winner-badge" data-i18n="winner_badge">Swift Student Challenge Winner</div>
+            <p data-i18n="feature3_desc" style="margin-bottom: 0; font-weight: 500;">Recognized as a Swift Student
+                Challenge winner for its clean aesthetic, beautiful dark mode, and seamless integration with the Apple
+                ecosystem.</p>
+        </div>
+
+        <h2 data-i18n="feature1_title">Juniritsu Pitch System</h2>
+        <p data-i18n="feature1_desc" style="margin-bottom: 0;">Experience authentic tuning with the Juniritsu pitch
+            system designed specifically for the shamisen. Master traditional tunings like Honchoshi, Niagari, and
+            Sansagari with ease.</p>
+
+        <h2 data-i18n="feature2_title">High-Frequency Precision</h2>
+        <p data-i18n="feature2_desc" style="margin-bottom: 0;">Sawari utilizes a high-frequency real-time pitch
+            detection engine to provide you
+            with the most responsive and accurate tuning experience, even in noisy environments.</p>
+
+
+        <footer class="footer">
+            <p data-i18n="footer_copyright">&copy; 2026 Zijun Fang. All rights reserved.</p>
+            <p>
+                <a href="https://fred-ffang.github.io/Sawari-legal/terms.html" data-i18n="footer_terms">Terms of
+                    Service</a> &bull;
+                <a href="https://fred-ffang.github.io/Sawari-legal/privacy.html" data-i18n="footer_privacy">Privacy
+                    Policy</a>
+            </p>
+        </footer>
+    </main>
+
+    <script>
+        const translations = {
+            en: {
+                page_title: "Sawari - Shamisen Tuner",
+                title: "Sawari",
+                subtitle: "The Ultimate Shamisen Tuning App",
+                download: "Download on the App Store",
+                feature1_title: "Juniritsu Pitch System",
+                feature1_desc: "Experience authentic tuning with the Juniritsu pitch system designed specifically for the shamisen. Master traditional tunings like Honchoshi, Niagari, and Sansagari with ease.",
+                feature2_title: "High-Frequency Precision",
+                feature2_desc: "Sawari utilizes a high-frequency real-time pitch detection engine to provide you with the most responsive and accurate tuning experience, even in noisy environments.",
+                feature3_title: "Award-Winning Design",
+                winner_badge: "Swift Student Challenge Winner",
+                feature3_desc: "Recognized as a Swift Student Challenge winner for its clean aesthetic, beautiful dark mode, and seamless integration with the Apple ecosystem.",
+                footer_copyright: "© 2026 Zijun Fang. All rights reserved.",
+                footer_terms: "Terms of Service",
+                footer_privacy: "Privacy Policy"
+            },
+            ja: {
+                page_title: "Sawari - 三味線チューナー",
+                title: "Sawari",
+                subtitle: "究極の三味線チューニングアプリ",
+                download: "App Storeでダウンロード",
+                feature1_title: "十二律ピッチシステム",
+                feature1_desc: "三味線専用に設計された十二律ピッチシステムで、本格的なチューニングを体験してください。本調子、二上り、三下りなどの伝統的な調弦を簡単にマスターできます。",
+                feature2_title: "高周波精密チューニング",
+                feature2_desc: "Sawari は高周波リアルタイムピッチ検出エンジンを利用し、騒がしい環境でも最も強力で正確なチューニング体験を提供します。",
+                feature3_title: "受賞歴のあるデザイン",
+                winner_badge: "Swift Student Challenge 入賞",
+                feature3_desc: "洗練された美学と美しいダークモード、Appleエコシステムとのシームレスな統合で、Swift Student Challenge受賞作に選ばれました。",
+                footer_copyright: "© 2026 Zijun Fang. All rights reserved.",
+                footer_terms: "利用規約",
+                footer_privacy: "プライバシーポリシー"
+            },
+            "zh-Hans": {
+                page_title: "Sawari - 三味线调音器",
+                title: "Sawari",
+                subtitle: "终极三味线调音应用",
+                download: "在 App Store 下载",
+                feature1_title: "十二律系统",
+                feature1_desc: "体验专为三味线设计的十二律系统，为您带来地道的调音体验。轻松掌握本调子、二上り和三下り等传统定弦方法。",
+                feature2_title: "高频精准识别",
+                feature2_desc: "Sawari 采用高频实时音高检测引擎，即便在嘈杂的环境中，也能提供最灵敏、准确的调音体验。",
+                feature3_title: "屡获殊荣的设计",
+                winner_badge: "Swift Student Challenge 获奖作品",
+                feature3_desc: "凭借其极简的美学设计、优美的深色模式以及与苹果生态系统的无缝集成，Sawari 荣获了 Swift Student Challenge 奖项。",
+                footer_copyright: "© 2026 Zijun Fang. 保留所有权利。",
+                footer_terms: "服务条款",
+                footer_privacy: "隐私政策"
+            }
+        };
+
+        function detectLanguage() {
+            const savedLang = localStorage.getItem('sawari_mkt_language');
+            if (savedLang && translations[savedLang]) {
+                return savedLang;
+            }
+
+            const browserLang = navigator.language || navigator.userLanguage;
+
+            if (browserLang.startsWith('ja')) return 'ja';
+            if (browserLang === 'zh-CN' || browserLang === 'zh-Hans' || browserLang.startsWith('zh-Hans')) return 'zh-Hans';
+            if (browserLang.startsWith('zh')) return 'zh-Hans';
+
+            return 'en';
+        }
+
+        function setLanguage(lang) {
+            const t = translations[lang];
+            if (!t) return;
+
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (t[key]) {
+                    element.textContent = t[key];
+                }
+            });
+
+            document.title = t.page_title;
+            document.documentElement.lang = lang;
+            localStorage.setItem('sawari_mkt_language', lang);
+            document.getElementById('languageSelect').value = lang;
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const currentLang = detectLanguage();
+            setLanguage(currentLang);
+
+            document.getElementById('languageSelect').addEventListener('change', function (e) {
+                setLanguage(e.target.value);
+            });
+        });
+    </script>
+</body>
+
+</html>
